@@ -22,7 +22,7 @@ Supporting terminals set this variable; if it is
 missing, no report will be sent.
 
 ```rust
-let reporter = progresume::Reporter::from_env()?;
+let mut reporter = progresume::Reporter::from_env()?;
 ```
 
 Describe how your app restores its saved state:
@@ -37,10 +37,10 @@ let argv = vec![
 let cwd = std::env::current_dir()?;
 ```
 
-Call [`Reporter::report`](https://docs.rs/progresume/latest/progresume/struct.Reporter.html#method.report) to send the resume command to the terminal.
+Call [`Reporter::report`](https://docs.rs/progresume/latest/progresume/struct.Reporter.html#method.report) to send the resume command to the terminal:
 
 ```rust
-if let Some(reporter) = reporter {
+if let Some(reporter) = reporter.as_mut() {
     reporter.report(&argv, Some(&cwd))?;
 }
 ```
@@ -56,7 +56,7 @@ Here is a simple function that reports how to resume the current application wit
 fn report_resume_command(
     session_path: &std::path::Path,
 ) -> Result<(), progresume::Error> {
-    let Some(reporter) = progresume::Reporter::from_env()? else {
+    let Some(mut reporter) = progresume::Reporter::from_env()? else {
         return Ok(());
     };
 
