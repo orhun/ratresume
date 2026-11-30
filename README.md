@@ -97,6 +97,13 @@ fn report_resume_command(
 
   Use the arrow keys to change the counter and `q` to quit.
 
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for development checks and contribution guidelines.
+
+Please report security issues through [GitHub Security Advisories](https://github.com/orhun/ratresume/security/advisories/new),
+not public issues. See [SECURITY.md](./SECURITY.md) for details.
+
 ## License
 
 Licensed under [The MIT License](./LICENSE).
