@@ -1,10 +1,10 @@
 # ratresume 🐀
 
-[![Crates.io](https://img.shields.io/crates/v/ratresume?logo=rust)](https://crates.io/crates/ratresume)
+[![Crates.io](https://img.shields.io/crates/v/ratresume?logo=Rust)](https://crates.io/crates/ratresume)
 [![Documentation](https://img.shields.io/docsrs/ratresume?logo=docsdotrs)](https://docs.rs/ratresume)
 [![GitHub release](https://img.shields.io/github/v/release/orhun/ratresume?include_prereleases&logo=github)](https://github.com/orhun/ratresume/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Ratatui](https://img.shields.io/badge/Ratatui-compatible-orange?logo=ratatui&logoColor=fff)](https://ratatui.rs)
+[![Ratatui](https://img.shields.io/badge/Ratatui-compatible-blue?logo=ratatui&logoColor=fff)](https://ratatui.rs)
 
 A Rust library for reporting program-resume commands with [Program Resume Protocol (OSC 7577)](https://www.superlogical.com/rex/docs/build/program-resume).
 
