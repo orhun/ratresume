@@ -1,0 +1,16 @@
+[package]
+name = "progresume"
+version = "0.1.0"
+edition = "2024"
+description = "A Rust library for reporting program-resume commands with OSC 7577"
+license = "MIT"
+keywords = ["terminal", "osc", "tui"]
+categories = ["command-line-interface"]
+
+[dependencies]
+base64 = "0.22"
+sha2 = "0.10"
+thiserror = "2"
+
+[dev-dependencies]
+ratatui = "0.30.2"
