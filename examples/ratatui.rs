@@ -14,12 +14,15 @@ use ratatui::{
     widgets::{Block, Paragraph},
 };
 
-fn session_path() -> Result<PathBuf, Box<dyn Error>> {
+fn session_path() -> Result<(PathBuf, bool), Box<dyn Error>> {
     let mut args = env::args_os().skip(1);
     match (args.next(), args.next(), args.next()) {
-        (Some(flag), Some(path), None) if flag == "--resume" => Ok(path.into()),
+        (Some(flag), Some(path), None) if flag == "--resume" => Ok((path.into(), true)),
         (None, None, None) => {
-            Ok(env::temp_dir().join(format!("ratresume-demo-{}.txt", std::process::id())))
+            Ok((
+                env::temp_dir().join(format!("ratresume-demo-{}.txt", std::process::id())),
+                false,
+            ))
         }
         _ => Err(io::Error::new(
             ErrorKind::InvalidInput,
@@ -59,9 +62,15 @@ fn save_count(path: &Path, count: i64) -> io::Result<()> {
     fs::write(path, count.to_string())
 }
 
-fn render(frame: &mut Frame, count: i64) {
-    let text =
-        format!("Count: {count}\n\n↑ / ↓ change the count\nq clears the resume record and quits");
+fn render(frame: &mut Frame, count: i64, resumed: bool) {
+    let status = if resumed {
+        "\nSession restored after restart"
+    } else {
+        ""
+    };
+    let text = format!(
+        "Count: {count}{status}\n\n↑ / ↓ change the count\nq clears the resume record and quits"
+    );
     frame.render_widget(
         Paragraph::new(text).block(Block::bordered().title("OSC 7577 resume demo")),
         frame.area(),
@@ -73,9 +82,10 @@ fn run_app(
     session_path: &Path,
     count: &mut i64,
     reporter: &mut Option<ratresume::Reporter>,
+    resumed: bool,
 ) -> Result<(), Box<dyn Error>> {
     loop {
-        terminal.draw(|frame| render(frame, *count))?;
+        terminal.draw(|frame| render(frame, *count, resumed))?;
 
         if let Event::Key(key) = event::read()? {
             if key.kind != KeyEventKind::Press {
@@ -103,12 +113,14 @@ fn run_app(
 }
 
 fn main() -> Result<(), Box<dyn Error>> {
-    let session_path = session_path()?;
+    let (session_path, resumed) = session_path()?;
     let mut count = load_count(&session_path)?;
     let mut reporter = ratresume::Reporter::from_env()?;
     save_count(&session_path, count)?;
     report_resume_command(reporter.as_mut(), &session_path)?;
 
-    ratatui::run(|terminal| run_app(terminal, &session_path, &mut count, &mut reporter))?;
+    ratatui::run(|terminal| {
+        run_app(terminal, &session_path, &mut count, &mut reporter, resumed)
+    })?;
     Ok(())
 }

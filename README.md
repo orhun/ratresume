@@ -1,12 +1,21 @@
 # ratresume 🐀
 
+[![Crates.io](https://img.shields.io/crates/v/ratresume?logo=rust)](https://crates.io/crates/ratresume)
+[![Documentation](https://img.shields.io/docsrs/ratresume?logo=docsdotrs)](https://docs.rs/ratresume)
+[![GitHub release](https://img.shields.io/github/v/release/orhun/ratresume?include_prereleases&logo=github)](https://github.com/orhun/ratresume/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Ratatui](https://img.shields.io/badge/Ratatui-compatible-orange?logo=ratatui&logoColor=fff)](https://ratatui.rs)
+
 A Rust library for reporting program-resume commands with [Program Resume Protocol (OSC 7577)](https://www.superlogical.com/rex/docs/build/program-resume).
 
-In simple terms: save your app's state, then tell a supporting terminal how to
-start your app again with that saved state. `ratresume` sends that instruction;
-your app is responsible for saving and restoring its own state.
+```mermaid
+flowchart LR
+    App[Your TUI] -->|report argv and cwd| Terminal[Terminal stores command]
+    Terminal -->|restart| App
+```
 
-<!-- TODO: Gif -->
+**Q**: What is this for?  
+**A**: `ratresume` allows your app to tell a supporting terminal how to restart your app with the same arguments and working directory after a terminal session is restored.
 
 ## Quick start
 
@@ -30,7 +39,7 @@ Describe how your app restores its saved state:
 ```rust
 let session_path = std::path::Path::new("/tmp/session.json");
 let argv = vec![
-    "my-program".to_owned(),
+    "my-tui".to_owned(),
     "--resume".to_owned(),
     session_path.to_string_lossy().into_owned(),
 ];
