@@ -10,8 +10,8 @@ A Rust library for reporting program-resume commands with [Program Resume Protoc
 
 ```mermaid
 flowchart LR
-    App[Your TUI] -->|report argv and cwd| Terminal[Terminal stores command]
-    Terminal -->|restart| App
+    App[Your TUI] -->|report command| Terminal[Terminal]
+    Terminal -->|restart app| App
 ```
 
 **Q**: What is this for?  
