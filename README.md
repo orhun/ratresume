@@ -30,13 +30,13 @@ to read `OSC7577_TOKEN`.
 Supporting terminals set this variable; if it is
 missing, no report will be sent.
 
-```rust
+```rust,ignore
 let mut reporter = ratresume::Reporter::from_env()?;
 ```
 
 Describe how your app restores its saved state:
 
-```rust
+```rust,ignore
 let session_path = std::path::Path::new("/tmp/session.json");
 let argv = vec![
     "my-tui".to_owned(),
@@ -48,7 +48,7 @@ let cwd = std::env::current_dir()?;
 
 Call [`Reporter::report`](https://docs.rs/ratresume/latest/ratresume/struct.Reporter.html#method.report) to send the resume command to the terminal:
 
-```rust
+```rust,ignore
 if let Some(reporter) = reporter.as_mut() {
     reporter.report(&argv, Some(&cwd))?;
 }

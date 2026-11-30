@@ -18,12 +18,10 @@ fn session_path() -> Result<(PathBuf, bool), Box<dyn Error>> {
     let mut args = env::args_os().skip(1);
     match (args.next(), args.next(), args.next()) {
         (Some(flag), Some(path), None) if flag == "--resume" => Ok((path.into(), true)),
-        (None, None, None) => {
-            Ok((
-                env::temp_dir().join(format!("ratresume-demo-{}.txt", std::process::id())),
-                false,
-            ))
-        }
+        (None, None, None) => Ok((
+            env::temp_dir().join(format!("ratresume-demo-{}.txt", std::process::id())),
+            false,
+        )),
         _ => Err(io::Error::new(
             ErrorKind::InvalidInput,
             "usage: counter [--resume SESSION_FILE]",
@@ -119,8 +117,6 @@ fn main() -> Result<(), Box<dyn Error>> {
     save_count(&session_path, count)?;
     report_resume_command(reporter.as_mut(), &session_path)?;
 
-    ratatui::run(|terminal| {
-        run_app(terminal, &session_path, &mut count, &mut reporter, resumed)
-    })?;
+    ratatui::run(|terminal| run_app(terminal, &session_path, &mut count, &mut reporter, resumed))?;
     Ok(())
 }
