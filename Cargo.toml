@@ -8,8 +8,8 @@ keywords = ["terminal", "osc", "tui"]
 categories = ["command-line-interface"]
 
 [dependencies]
-base64 = "0.22"
-sha2 = "0.10"
+base64 = "0.23"
+sha2 = "0.11"
 thiserror = "2"
 
 [dev-dependencies]

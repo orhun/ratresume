@@ -67,7 +67,12 @@ fn write_sequence<W: Write>(writer: &mut W, body: &str, token: &str) -> Result<(
     hasher.update(body.as_bytes());
     hasher.update(b":");
     hasher.update(token.as_bytes());
-    let mac = format!("{:x}", hasher.finalize());
+    use std::fmt::Write as _;
+    let digest = hasher.finalize();
+    let mut mac = String::with_capacity(digest.len() * 2);
+    for byte in digest {
+        write!(&mut mac, "{byte:02x}").expect("writing to a String cannot fail");
+    }
 
     // Stay within the protocol's portable minimum total-size limit.
     if body.len() + 78 > 2048 {
