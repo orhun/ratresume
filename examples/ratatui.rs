@@ -19,7 +19,7 @@ fn session_path() -> Result<PathBuf, Box<dyn Error>> {
     match (args.next(), args.next(), args.next()) {
         (Some(flag), Some(path), None) if flag == "--resume" => Ok(path.into()),
         (None, None, None) => {
-            Ok(env::temp_dir().join(format!("progresume-demo-{}.txt", std::process::id())))
+            Ok(env::temp_dir().join(format!("ratresume-demo-{}.txt", std::process::id())))
         }
         _ => Err(io::Error::new(
             ErrorKind::InvalidInput,
@@ -30,7 +30,7 @@ fn session_path() -> Result<PathBuf, Box<dyn Error>> {
 }
 
 fn report_resume_command(
-    reporter: Option<&mut progresume::Reporter>,
+    reporter: Option<&mut ratresume::Reporter>,
     session_path: &Path,
 ) -> Result<(), Box<dyn Error>> {
     let Some(reporter) = reporter else {
@@ -72,7 +72,7 @@ fn run_app(
     terminal: &mut DefaultTerminal,
     session_path: &Path,
     count: &mut i64,
-    reporter: &mut Option<progresume::Reporter>,
+    reporter: &mut Option<ratresume::Reporter>,
 ) -> Result<(), Box<dyn Error>> {
     loop {
         terminal.draw(|frame| render(frame, *count))?;
@@ -105,7 +105,7 @@ fn run_app(
 fn main() -> Result<(), Box<dyn Error>> {
     let session_path = session_path()?;
     let mut count = load_count(&session_path)?;
-    let mut reporter = progresume::Reporter::from_env()?;
+    let mut reporter = ratresume::Reporter::from_env()?;
     save_count(&session_path, count)?;
     report_resume_command(reporter.as_mut(), &session_path)?;
 

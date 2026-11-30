@@ -1,5 +1,5 @@
 [package]
-name = "progresume"
+name = "ratresume"
 version = "0.1.0"
 edition = "2024"
 description = "A Rust library for reporting program-resume commands with OSC 7577"

@@ -1,28 +1,28 @@
-# progresume
+# ratresume 🐀
 
 A Rust library for reporting program-resume commands with [Program Resume Protocol (OSC 7577)](https://www.superlogical.com/rex/docs/build/program-resume).
 
 In simple terms: save your app's state, then tell a supporting terminal how to
-start your app again with that saved state. `progresume` sends that instruction;
+start your app again with that saved state. `ratresume` sends that instruction;
 your app is responsible for saving and restoring its own state.
 
 <!-- TODO: Gif -->
 
 ## Quick start
 
-Add `progresume` to your project:
+Add `ratresume` to your project:
 
 ```bash
-cargo add progresume
+cargo add ratresume
 ```
 
-Call [`Reporter::from_env`](https://docs.rs/progresume/latest/progresume/struct.Reporter.html#method.from_env)
+Call [`Reporter::from_env`](https://docs.rs/ratresume/latest/ratresume/struct.Reporter.html#method.from_env)
 to read `OSC7577_TOKEN`.  
 Supporting terminals set this variable; if it is
 missing, no report will be sent.
 
 ```rust
-let mut reporter = progresume::Reporter::from_env()?;
+let mut reporter = ratresume::Reporter::from_env()?;
 ```
 
 Describe how your app restores its saved state:
@@ -37,7 +37,7 @@ let argv = vec![
 let cwd = std::env::current_dir()?;
 ```
 
-Call [`Reporter::report`](https://docs.rs/progresume/latest/progresume/struct.Reporter.html#method.report) to send the resume command to the terminal:
+Call [`Reporter::report`](https://docs.rs/ratresume/latest/ratresume/struct.Reporter.html#method.report) to send the resume command to the terminal:
 
 ```rust
 if let Some(reporter) = reporter.as_mut() {
@@ -55,8 +55,8 @@ Here is a simple function that reports how to resume the current application wit
 ```rust
 fn report_resume_command(
     session_path: &std::path::Path,
-) -> Result<(), progresume::Error> {
-    let Some(mut reporter) = progresume::Reporter::from_env()? else {
+) -> Result<(), ratresume::Error> {
+    let Some(mut reporter) = ratresume::Reporter::from_env()? else {
         return Ok(());
     };
 

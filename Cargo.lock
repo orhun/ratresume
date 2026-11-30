@@ -926,16 +926,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "progresume"
-version = "0.1.0"
-dependencies = [
- "base64",
- "ratatui",
- "sha2",
- "thiserror 2.0.21",
-]
-
-[[package]]
 name = "psm"
 version = "0.1.32"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1080,6 +1070,16 @@ dependencies = [
  "time",
  "unicode-segmentation",
  "unicode-width",
+]
+
+[[package]]
+name = "ratresume"
+version = "0.1.0"
+dependencies = [
+ "base64",
+ "ratatui",
+ "sha2",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
